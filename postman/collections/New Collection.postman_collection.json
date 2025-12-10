@@ -1,0 +1,225 @@
+{
+  "info": {
+    "_postman_id": "d7ac795d-3cb6-44b5-970b-92f90e1cf1de",
+    "name": "backend-course-2025--6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "332dde3b-32b1-427c-aac0-d5b613e1bbc7",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "Sample Inventory",
+              "type": "text",
+              "uuid": "5a996460-b9f2-4ee7-a11e-a38037151915"
+            },
+            {
+              "key": "description",
+              "value": "",
+              "type": "text",
+              "uuid": "4f68bc00-1b9f-4f1d-988d-750de46e890c"
+            },
+            {
+              "key": "photo",
+              "value": "",
+              "type": "text",
+              "uuid": "66c8ca89-892a-4625-9ea3-d4551b600814"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/register",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "New Request",
+      "id": "af2008b3-6104-4db7-a50b-9a1c8780b80f",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:3000/inventory",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "inventory"
+          ]
+        }
+      }
+    },
+    {
+      "name": "New Request",
+      "id": "57f52877-7c22-41de-8337-93ce7a9dd191",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1764016216506",
+              "type": "text",
+              "uuid": "75e5134a-64d0-4c66-accd-8ab4af3c6d23"
+            },
+            {
+              "key": "has_photo",
+              "value": "",
+              "type": "text",
+              "uuid": "af161b41-ec42-4a12-a291-376bf49bbf74"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/search",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "search"
+          ]
+        }
+      }
+    },
+    {
+      "name": "New Request",
+      "id": "0fb02e4e-af03-49ab-ab13-2e12624feab7",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:3000/inventory/1764016216506",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "inventory",
+            "1764016216506"
+          ]
+        }
+      }
+    },
+    {
+      "name": "New Request",
+      "id": "d88911ff-cf33-4a7e-9410-f27c91d99de8",
+      "request": {
+        "method": "PUT",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"KaByH\", \"description\": \"Fresh\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/inventory/1764016216506",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "inventory",
+            "1764016216506"
+          ]
+        }
+      }
+    },
+    {
+      "name": "New Request",
+      "id": "58299b10-a2d3-426b-bb2d-6d463f20b157",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://127.0.0.1:3000/inventory/1764016216506",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "inventory",
+            "1764016216506"
+          ]
+        }
+      }
+    },
+    {
+      "name": "New Request",
+      "id": "7a2a0b03-6f6d-43b2-947a-6ee733b262a2",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1764016216506",
+              "type": "text",
+              "uuid": "d4cd989b-3ab7-451c-89d8-232d88fe7561"
+            },
+            {
+              "key": "has_photo",
+              "value": "",
+              "type": "text",
+              "uuid": "d1a7c369-6902-4ea1-90b1-9297858debaf"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/search",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "search"
+          ]
+        }
+      }
+    }
+  ]
+}
