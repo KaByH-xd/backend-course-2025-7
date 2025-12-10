@@ -23,7 +23,7 @@ const cacheDir = options.cache || process.env.CACHE || './cache';
 const cachePath = path.resolve(cacheDir);
 
 if (!fs.existsSync(cachePath)) {
-    console.log(`Директорія '${cachePath}' не існує. Створюємо...`);
+    console.log(`Directory '${cachePath}' does not exist. Creating...`);
     fs.mkdirSync(cachePath, { recursive: true });
 }
 
@@ -31,23 +31,22 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// --- Swagger Config (Без коментарів - надійний метод) ---
+// --- Swagger Config (JS Object) ---
 const swaggerOptions = {
     definition: {
         openapi: '3.0.0',
         info: {
             title: 'Inventory API',
             version: '1.0.0',
-            description: 'API сервісу інвентаризації (MySQL)',
+            description: 'Inventory Service API (MySQL)',
         },
         servers: [
             { url: `http://localhost:${port}`, description: 'Main Server' }
         ],
-        // Описуємо шляхи тут, щоб уникнути помилок відступів
         paths: {
             '/register': {
                 post: {
-                    summary: 'Реєстрація нового пристрою',
+                    summary: 'Register new item',
                     requestBody: {
                         content: {
                             'multipart/form-data': {
@@ -70,15 +69,15 @@ const swaggerOptions = {
             },
             '/inventory': {
                 get: {
-                    summary: 'Отримати список всіх речей',
+                    summary: 'Get all inventory items',
                     responses: {
-                        200: { description: 'Список' }
+                        200: { description: 'List of items' }
                     }
                 }
             },
             '/inventory/{id}': {
                 get: {
-                    summary: 'Отримати річ за ID',
+                    summary: 'Get item by ID',
                     parameters: [
                         { in: 'path', name: 'id', required: true, schema: { type: 'string' } }
                     ],
@@ -88,7 +87,7 @@ const swaggerOptions = {
                     }
                 },
                 put: {
-                    summary: 'Оновити дані',
+                    summary: 'Update item',
                     parameters: [
                         { in: 'path', name: 'id', required: true, schema: { type: 'string' } }
                     ],
@@ -110,7 +109,7 @@ const swaggerOptions = {
                     }
                 },
                 delete: {
-                    summary: 'Видалити річ',
+                    summary: 'Delete item',
                     parameters: [
                         { in: 'path', name: 'id', required: true, schema: { type: 'string' } }
                     ],
@@ -121,7 +120,7 @@ const swaggerOptions = {
             },
             '/inventory/{id}/photo': {
                 get: {
-                    summary: 'Отримати фото',
+                    summary: 'Get item photo',
                     parameters: [
                         { in: 'path', name: 'id', required: true, schema: { type: 'string' } }
                     ],
@@ -133,7 +132,7 @@ const swaggerOptions = {
             }
         }
     },
-    apis: [], // Не скануємо файли, бо все описали вище
+    apis: [], 
 };
 
 const swaggerDocs = swaggerJsDoc(swaggerOptions);
@@ -252,12 +251,12 @@ app.delete('/inventory/:id', async (req, res) => {
     }
 });
 
-// HTML Форми
+// HTML Forms
 app.get('/RegisterForm.html', (req, res) => res.sendFile(path.join(__dirname, 'RegisterForm.html')));
 app.get('/SearchForm.html', (req, res) => res.sendFile(path.join(__dirname, 'SearchForm.html')));
 
 app.listen(port, host, () => {
-    console.log(`Сервер запущено: http://${host}:${port}`);
-    console.log(`Документація API: http://${host}:${port}/docs`);
-    console.log(`Кеш директорія: ${cachePath}`);
+    console.log(`Server started: http://${host}:${port}`);
+    console.log(`API Documentation: http://${host}:${port}/docs`);
+    console.log(`Cache directory: ${cachePath}`);
 });
